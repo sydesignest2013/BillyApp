@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#53b8ab" />
+    <title>BillyApp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div id="login-view" class="login-view">
+      <section class="login-card" aria-labelledby="login-title">
+        <div class="login-mark">
+          <span class="dog-icon sprite sprite-ball" aria-hidden="true"></span>
+        </div>
+        <h1 id="login-title">Billy Days</h1>
+        <p>Panel Animatora Bullusia</p>
+        <form id="login-form" class="login-form">
+          <label for="login-name">Login</label>
+          <input id="login-name" name="login" type="text" autocomplete="username" placeholder="tata" required />
+          <label for="login-password">Hasło</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Billy" required />
+          <p id="login-error" class="form-error" role="alert"></p>
+          <button class="primary-btn" type="submit">Wejdź</button>
+        </form>
+      </section>
+    </div>
+
+    <div id="app-view" class="app-shell hidden">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">BillyApp</p>
+          <h1 id="page-title">Główna</h1>
+        </div>
+        <div class="user-pill">
+          <span id="active-user-name">Gość</span>
+          <button id="logout-btn" class="icon-btn" type="button" aria-label="Wyloguj">↗</button>
+        </div>
+      </header>
+
+      <main>
+        <section id="podstrona-glowna" class="page active" data-title="Główna">
+          <div id="top-alerts" class="alerts-zone"></div>
+
+          <section class="calorie-panel">
+            <div class="section-title-row">
+              <div>
+                <p class="eyebrow">Dzienny limit</p>
+                <h2>Kalorie</h2>
+              </div>
+              <strong id="kcal-counter">0 / 1200 kcal</strong>
+            </div>
+            <div class="progress-shell" aria-label="Postęp kalorii">
+              <span id="kcal-progress"></span>
+            </div>
+          </section>
+
+          <section class="quick-actions" aria-label="Szybkie akcje">
+            <button class="action-tile" type="button" data-quick-action="walk">
+              <span class="tap-add" aria-hidden="true">+</span>
+              <span class="dog-icon sprite sprite-walk" aria-hidden="true"></span>
+              <span>Spacer</span>
+              <strong id="walk-count">0</strong>
+            </button>
+            <button class="action-tile" type="button" data-quick-action="poop">
+              <span class="tap-add" aria-hidden="true">+</span>
+              <span class="dog-icon sprite sprite-poop" aria-hidden="true"></span>
+              <span>Kupa</span>
+              <strong id="poop-count">0</strong>
+            </button>
+          </section>
+
+          <section class="meal-panel">
+            <div class="section-title-row">
+              <div>
+                <p class="eyebrow">Na żywo</p>
+                <h2>Posiłki</h2>
+              </div>
+              <span id="meal-preview" class="kcal-preview">0 kcal</span>
+            </div>
+            <div class="meal-grid">
+              <label>
+                Rodzaj
+                <select id="meal-type"></select>
+              </label>
+              <label>
+                Gramy
+                <input id="meal-grams" type="number" min="1" step="1" inputmode="numeric" placeholder="np. 120" />
+              </label>
+            </div>
+            <button id="add-meal-btn" class="primary-btn" type="button">Zatwierdź posiłek</button>
+          </section>
+
+          <section class="category-panel">
+            <div class="section-title-row">
+              <div>
+                <p class="eyebrow">Aktywność i zdrowie</p>
+                <h2>Dodaj wpis</h2>
+              </div>
+            </div>
+            <div class="category-grid">
+              <div class="choice-row">
+                <span class="dog-icon sprite sprite-sport" aria-hidden="true"></span>
+                <label>
+                  Aktywność
+                  <select id="activity-type"></select>
+                </label>
+                <button id="add-activity-btn" class="round-action" type="button" aria-label="Dodaj aktywność">✓</button>
+              </div>
+              <div class="choice-row">
+                <span class="dog-icon sprite sprite-health" aria-hidden="true"></span>
+                <label>
+                  Zdrowie
+                  <select id="health-type"></select>
+                </label>
+                <button id="add-health-btn" class="round-action" type="button" aria-label="Dodaj zdrowie">✓</button>
+              </div>
+            </div>
+            <input id="category-note" type="text" placeholder="Krótka notatka, np. piłka w parku" />
+          </section>
+
+          <section class="journal-panel">
+            <div class="section-title-row">
+              <div>
+                <p class="eyebrow">Dziś</p>
+                <h2>Dziennik</h2>
+              </div>
+            </div>
+            <div id="today-journal" class="journal-list"></div>
+          </section>
+
+          <div id="bottom-alerts" class="alerts-zone"></div>
+        </section>
+
+        <section id="podstrona-profil" class="page" data-title="Profil psa">
+          <section class="profile-grid">
+            <article class="metric-card">
+              <p class="eyebrow">Metryka</p>
+              <h2>Billy / Biluś</h2>
+              <dl>
+                <div><dt>Rasa</dt><dd>Jack Russell Terrier</dd></div>
+                <div><dt>Wiek</dt><dd id="dog-age">-</dd></div>
+                <div><dt>Waga</dt><dd id="dog-weight">-</dd></div>
+              </dl>
+            </article>
+            <article class="chart-card">
+              <h2>Waga</h2>
+              <div class="chart-frame chart-frame-weight">
+                <canvas id="weight-chart"></canvas>
+              </div>
+            </article>
+          </section>
+
+          <section class="league-panel">
+            <div class="section-title-row">
+              <div>
+                <p class="eyebrow">🏆 Liga Animatorów</p>
+                <h2>Miesiąc</h2>
+              </div>
+            </div>
+            <p id="league-verdict" class="verdict"></p>
+            <div class="league-charts">
+              <section class="league-block">
+                <h3>Sport</h3>
+                <p>Liczba wpisów aktywności w tym miesiącu</p>
+                <div class="chart-frame chart-frame-compact">
+                  <canvas id="league-sport-chart"></canvas>
+                </div>
+              </section>
+              <section class="league-block">
+                <h3>Spacery</h3>
+                <p>Liczba spacerów zapisanych przez domowników</p>
+                <div class="chart-frame chart-frame-compact">
+                  <canvas id="league-walk-chart"></canvas>
+                </div>
+              </section>
+              <section class="league-block">
+                <h3>Karmienie</h3>
+                <p>Suma kalorii dodanych przez każdą osobę</p>
+                <div class="chart-frame chart-frame-compact">
+                  <canvas id="league-food-chart"></canvas>
+                </div>
+              </section>
+            </div>
+          </section>
+        </section>
+
+        <section id="podstrona-kalendarz" class="page" data-title="Kalendarz">
+          <section class="calendar-panel">
+            <div class="section-title-row">
+              <div>
+                <p class="eyebrow">Plan i historia</p>
+                <h2>Kalendarz</h2>
+              </div>
+              <div class="view-switch" role="group" aria-label="Widok kalendarza">
+                <button id="week-view-btn" class="active" type="button">Tydzień</button>
+                <button id="month-view-btn" type="button">Miesiąc</button>
+              </div>
+            </div>
+            <div id="calendar-grid" class="calendar-grid"></div>
+            <div id="day-summary" class="day-summary"></div>
+          </section>
+        </section>
+
+        <section id="podstrona-statystyki" class="page" data-title="Statystyki">
+          <section class="stats-panel">
+            <div class="filter-strip" role="group" aria-label="Filtry statystyk">
+              <button class="filter-btn active" type="button" data-stat-filter="sport">
+                <span class="dog-icon sprite sprite-sport" aria-hidden="true"></span>
+                Sport
+              </button>
+              <button class="filter-btn" type="button" data-stat-filter="food">
+                <span class="dog-icon sprite sprite-food" aria-hidden="true"></span>
+                Jedzenie
+              </button>
+              <button class="filter-btn" type="button" data-stat-filter="walk">
+                <span class="dog-icon sprite sprite-walk" aria-hidden="true"></span>
+                Spacery
+              </button>
+              <button class="filter-btn" type="button" data-stat-filter="health">
+                <span class="dog-icon sprite sprite-health" aria-hidden="true"></span>
+                Zdrowie
+              </button>
+            </div>
+            <div class="chart-frame chart-frame-stats">
+              <canvas id="stats-chart"></canvas>
+            </div>
+            <p id="stats-verdict" class="verdict"></p>
+          </section>
+        </section>
+
+        <section id="podstrona-admin" class="page" data-title="Admin">
+          <section class="admin-panel">
+            <div class="section-title-row">
+              <div>
+                <p class="eyebrow">Tylko tata</p>
+                <h2>Panel Administratora</h2>
+              </div>
+            </div>
+            <form id="admin-event-form" class="admin-form">
+              <h3>Wydarzenie w kalendarzu</h3>
+              <label>
+                Data
+                <input id="admin-event-date" type="date" required />
+              </label>
+              <label>
+                Kategoria
+                <select id="admin-event-category">
+                  <option value="health">Zdrowie</option>
+                  <option value="sport">Sport</option>
+                </select>
+              </label>
+              <label>
+                Tytuł
+                <input id="admin-event-title" type="text" placeholder="np. Szczepienie" required />
+              </label>
+              <button class="primary-btn" type="submit">Dodaj wydarzenie</button>
+            </form>
+            <div id="planned-events-list" class="event-list"></div>
+            <form id="admin-option-form" class="admin-form admin-option-form">
+              <h3>Pozycja na listach</h3>
+              <label>
+                Sekcja
+                <select id="admin-option-section">
+                  <option value="activity">Aktywność</option>
+                  <option value="health">Zdrowie</option>
+                </select>
+              </label>
+              <label>
+                Nazwa
+                <input id="admin-option-title" type="text" placeholder="np. Frisbee albo Tabletka" required />
+              </label>
+              <button class="primary-btn" type="submit">Dodaj pozycję</button>
+            </form>
+            <div id="admin-options-list" class="event-list"></div>
+            <form id="admin-meal-form" class="admin-form admin-meal-form">
+              <h3>Posiłek i kaloryczność</h3>
+              <label>
+                Nazwa
+                <input id="admin-meal-title" type="text" placeholder="np. Karma mokra" required />
+              </label>
+              <label>
+                kcal / 100 g
+                <input id="admin-meal-kcal" type="number" min="1" step="1" inputmode="numeric" placeholder="np. 118" required />
+              </label>
+              <button class="primary-btn" type="submit">Dodaj posiłek</button>
+            </form>
+            <div id="admin-meals-list" class="meal-table"></div>
+          </section>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Nawigacja">
+        <button class="nav-btn active" type="button" data-target="podstrona-glowna" aria-label="Główna"><span class="nav-symbol" aria-hidden="true">&#8962;</span></button>
+        <button class="nav-btn" type="button" data-target="podstrona-profil" aria-label="Profil psa"><span class="nav-symbol" aria-hidden="true">&#128062;</span></button>
+        <button class="nav-btn" type="button" data-target="podstrona-kalendarz" aria-label="Kalendarz"><span class="nav-symbol" aria-hidden="true">&#128197;</span></button>
+        <button class="nav-btn" type="button" data-target="podstrona-statystyki" aria-label="Statystyki"><span class="nav-symbol" aria-hidden="true">&#128202;</span></button>
+        <button id="admin-nav-btn" class="nav-btn hidden" type="button" data-target="podstrona-admin" aria-label="Admin"><span class="nav-symbol" aria-hidden="true">&#9881;</span></button>
+      </nav>
+    </div>
+
+    <div id="modal-root" class="modal-root hidden" aria-live="polite"></div>
+  </body>
+</html>
